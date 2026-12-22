@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Literacy Atlas</title>
-<meta name="description" content="An interactive atlas of AI literacy requirements, courses, certificates and badges at colleges and universities worldwide.">
+<title>Higher Ed AI Literacy Atlas</title>
+<meta name="description" content="Investigate AI literacy programs at colleges and universities worldwide, find a model for your campus, and compare AI literacy frameworks.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8213f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -14,11 +14,20 @@
 <a class="skip" href="#browse">Skip to the program list</a>
 <header class="band top">
   <div class="wrap">
-    <nav aria-label="Sections"><b>AI Literacy Atlas</b><a href="#map">Map</a><a href="#guess">Guess</a><a href="#time">Timeline</a><a href="#who">Who and how</a><a href="#topics">Topics</a><a href="#match">Find a model</a><a href="#browse">Browse</a><button id="aboutBtn" type="button">About</button></nav>
-    <h1 id="headline"></h1>
-    <p class="lede" id="lede"></p>
+    <div class="brandrow"><a class="brand" href="#top">Higher Ed AI Literacy Atlas</a>
+      <nav class="tabs" aria-label="Views"><a href="#top" id="tabP" aria-current="page">Programs</a><a href="#frameworks" id="tabF">Frameworks</a><button id="aboutBtn" type="button">About</button></nav></div>
+    <div id="heroP">
+      <h1>Investigate AI literacy programs and find a model for your campus</h1>
+      <p class="lede" id="lede"></p>
+      <p class="cta"><a class="go" href="#match">Find a model</a><a href="#guess">Guess before you look</a><a href="#time">Timeline</a><a href="#who">Who and how</a><a href="#topics">Topics</a><a href="#browse">Browse all</a></p>
+    </div>
+    <div id="heroF" hidden>
+      <h1>Compare AI literacy frameworks</h1>
+      <p class="lede" id="ledeF"></p>
+    </div>
   </div>
 </header>
+<main id="vP">
 
 <section class="band mapband" id="map" aria-labelledby="mapH">
   <div class="wrap">
@@ -90,7 +99,24 @@
   </div>
 </section>
 
-<footer class="band foot"><div class="wrap"><p>Compiled by José Antonio Bowen, with Claude. Data updated 22 December 2026. <a href="data/programs.csv" download>Full data (CSV)</a> · <a href="data/programs.json" download>JSON</a> · <button type="button" id="aboutBtn2">Sources and method</button></p><p>No tracking. No cookies.</p></div></footer>
+</main>
+<main id="vF" hidden>
+<section class="band pale" aria-labelledby="fwH"><div class="wrap">
+  <h2 id="fwH">What each framework names</h2>
+  <p class="sub">A dot means the framework's own headings name that area. Pick an area to sort by it.</p>
+  <div class="keys" id="fwKeys" role="group" aria-label="Show frameworks written for"></div>
+  <div class="scroll"><table id="fwTable"></table></div>
+  <p class="cap">Coded from the headings alone. A framework may treat an area in its text without naming it in a heading.</p>
+</div></section>
+<section class="band" aria-labelledby="fwL"><div class="wrap">
+  <h2 id="fwL">The frameworks</h2><div id="fwList"></div>
+</div></section>
+<section class="band deep" aria-labelledby="flH"><div class="wrap two">
+  <h2 id="flH">Literacy or fluency</h2>
+  <div><p>Those who like the term fluency see it as including both practical and responsible use and suggest that literacy is more limited. Dakan and Feller use fluency. Ohio State and Purdue have built requirements around "AI fluency" and "AI working competency".</p></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap"><p>Compiled by José Antonio Bowen, with Claude. Data updated 22 December 2026. <a href="data/programs.csv" download>Full data (CSV)</a> · <a href="data/programs.json" download>JSON</a> · <a href="https://docs.google.com/spreadsheets/d/1EY690jB-14HKHuOmSL8JVSnFKd0euUrVX3XGy8Ts7P0/edit" target="_blank" rel="noopener">Google Sheet</a> · <a href="https://weteachwithai.com/" target="_blank" rel="noopener">weteachwithai.com</a> · <button type="button" id="aboutBtn2">Sources and method</button></p><p>No tracking. No cookies.</p></div></footer>
 
 <div class="tray" id="tray" hidden><span id="trayText"></span><button type="button" id="cmpBtn">Compare</button><button type="button" id="cmpClear">Clear</button></div>
 <div id="tip" role="tooltip" hidden></div>

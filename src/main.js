@@ -1,5 +1,5 @@
 import {geoNaturalEarth1,geoPath} from 'd3-geo';import {select} from 'd3-selection';import {zoom,zoomIdentity} from 'd3-zoom';import 'd3-transition';import {feature} from 'topojson-client';
-import world from 'world-atlas/countries-110m.json';import DATA from '../data/programs.json';
+import world from 'world-atlas/countries-110m.json';import DATA from '../data/programs.json';import FW from '../data/frameworks.json';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const byId=new Map(DATA.map(d=>[d.id,d]));
@@ -18,8 +18,8 @@ const icon=g=>`<svg width="16" height="16" aria-hidden="true">${mark(g,8,8,6)}</
 /* headline */
 const allStu=DATA.filter(d=>d.scope==='All students'),abroad=allStu.filter(d=>d.region!=='United States');
 const countries=uniq(CORE.map(d=>d.country));
-$('#headline').textContent=`${allStu.length} entries require AI literacy of every student. ${abroad.length} are outside the United States.`;
-$('#lede').textContent=`This atlas holds ${CORE.length} entries from ${countries.length} countries and territories: requirements, courses, certificates, minors, badges and plans. Another ${DATA.filter(d=>d.scope==='First-year or entering').length} cover first-year or entering students, and ${DATA.filter(d=>d.scope==='National or regional policy').length} are national or regional policies.`;
+const cnt=k=>DATA.filter(d=>d.scope===k).length;
+$('#lede').textContent=`Explore ${CORE.length} entries from ${countries.length} countries and territories: requirements, courses, certificates, minors, badges and plans. ${allStu.length} of them require AI literacy of every student, and ${abroad.length} of those are outside the United States. Another ${cnt('First-year or entering')} cover first-year or entering students, and ${cnt('National or regional policy')} are national or regional policies.`;
 
 /* state */
 const F={region:'',cat:'',topic:'',text:'',isnew:false,scope:'',veh:'',off:new Set()};
@@ -153,9 +153,29 @@ $('#about').innerHTML=`<div class="dh"><h2 id="abH" tabindex="-1">Sources and me
 <h3>Sources</h3><p>${nS('Official')} entries link to an institution or government page, ${nS('News')} to a news report and ${nS('Third party')} to a third-party page. Entries based on news or third-party pages are less certain.</p>
 <h3>What was coded</h3><p>Topics come from a keyword search of short curriculum descriptions, so they undercount. Delivery, time and start year were coded by hand from the source wording. Map positions are approximate.</p>
 <h3>Map</h3><p>Country outlines from Natural Earth through the world-atlas package. Boundaries are a drawing aid and take no position on disputes.</p>
-<h3>Corrections</h3><p>Open an issue at <a href="https://github.com/josebowen/AILiteracy/issues" target="_blank" rel="noopener">github.com/josebowen/AILiteracy</a> with a link to the source.</p><p>No tracking. Nothing you do here leaves your browser.</p></div>`;
+<h3>Frameworks</h3><p>${FW.length} frameworks, each opened at its source. The list favors frameworks written for higher education. The areas in the comparison table were coded from each framework's own headings.</p><h3>Corrections</h3><p>Open an issue at <a href="https://github.com/josebowen/AILiteracy/issues" target="_blank" rel="noopener">github.com/josebowen/AILiteracy</a> with a link to the source.</p><p>No tracking. Nothing you do here leaves your browser.</p></div>`;
 const ab=()=>{$('#about').showModal();$('#abH').focus()};$('#aboutBtn').onclick=ab;$('#aboutBtn2').onclick=ab;
 
+/* frameworks */
+const FC=[['Understand','How AI works'],['Use','Using AI'],['Evaluate','Evaluating output'],['Create','Creating with AI'],['Ethics','Ethics'],['Society','Society and bias'],['Teach','Teaching']],FA=['All',...uniq(FW.map(f=>f.a))];let fa='All',fs2='';
+$('#ledeF').textContent=`${FW.length} frameworks from universities, associations, governments and researchers. See which areas each one names, then open the original.`;
+$('#tabF').textContent=`Frameworks (${FW.length})`;
+$('#fwKeys').innerHTML=FA.map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('');
+$('#fwKeys').onclick=e=>{const b=e.target.closest('button');if(b){fa=b.dataset.a;fw()}};
+function fw(){document.querySelectorAll('#fwKeys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===fa));
+  const L=FW.map((f,i)=>({...f,i})).filter(f=>fa==='All'||f.a===fa),S=fs2?[...L].sort((a,b)=>b.c.includes(fs2)-a.c.includes(fs2)||a.i-b.i):L;
+  $('#fwTable').innerHTML=`<thead><tr><th scope="col">Framework</th>${FC.map(([k,n])=>`<th scope="col" ${fs2===k?'aria-sort="descending"':''}><button type="button" data-c="${k}" aria-pressed="${fs2===k}">${n}</button></th>`).join('')}</tr></thead><tbody>${S.map(f=>`<tr><th scope="row"><a href="#fw-${f.i}">${esc(f.n)}</a><small>${esc(f.o.replace(/ \([^)]*\)/g,''))}</small></th>${f.c.length?FC.map(([k,n])=>`<td>${f.c.includes(k)?`<i role="img" aria-label="Names ${n.toLowerCase()}"></i>`:''}</td>`).join(''):`<td colspan="${FC.length}" class="nl">Headings are behind a login</td>`}</tr>`).join('')}</tbody>`;
+  $('#fwList').innerHTML=L.map(f=>`<article class="fw" id="fw-${f.i}"><div><h3><a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a></h3><p class="by">${esc(f.o)}, ${esc(f.y)}. For: ${esc(f.a.toLowerCase())}.</p>${f.u2?`<p><a href="${esc(f.u2[1])}" target="_blank" rel="noopener">${esc(f.u2[0])}</a></p>`:''}</div><div><p class="k">${esc(f.k)}</p>${f.p.length?`<ul>${f.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p>${esc(f.t)}</p></div></article>`).join('')}
+$('#fwTable').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fs2=fs2===b.dataset.c?'':b.dataset.c;fw()}};fw();
+/* views */
+function route(first){const h=location.hash.slice(1),f=h==='frameworks'||h.startsWith('fw-');const was=$('#vF').hidden;
+  $('#vF').hidden=$('#heroF').hidden=!f;$('#vP').hidden=$('#heroP').hidden=f;if(cmp.length)$('#tray').hidden=f;
+  f?($('#tabF').setAttribute('aria-current','page'),$('#tabP').removeAttribute('aria-current')):($('#tabP').setAttribute('aria-current','page'),$('#tabF').removeAttribute('aria-current'));
+  document.title=(f?'Frameworks: ':'')+'Higher Ed AI Literacy Atlas';
+  if(!f&&!W){size();draw()}if(!f&&(was!==f)&&!first)timeline();
+  const t=h&&h!=='top'&&h!=='frameworks'&&document.getElementById(h);if(t)t.scrollIntoView();else if(!first||f)scrollTo(0,0)}
+addEventListener('hashchange',()=>route());
+
 function draw(){marks();timeline();matrix();vehicles();topics();list()}
-size();draw();match();sync();{const t=$('#timesvg').parentNode;t.scrollLeft=t.scrollWidth}let rt,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;size();timeline()}},150)});
-window.__demo={DATA,F,set,open,go,toggle,pass,Q,pct};
+size();draw();match();sync();{const t=$('#timesvg').parentNode;t.scrollLeft=t.scrollWidth}route(true);let rt,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;size();timeline()}},150)});
+window.__demo={DATA,FW,F,set,open,go,toggle,pass,Q,pct};
