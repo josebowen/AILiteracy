@@ -1,0 +1,370 @@
+[
+ {
+  "n": "Dimensions of AI Literacies",
+  "o": "Opened Culture (Gunder, Herron, Weber)",
+  "y": "2024",
+  "a": "Higher education",
+  "u": "https://openedculture.org/projects/dimensions-of-ai-literacies/",
+  "u2": [
+   "Examples",
+   "https://openedculture.org/projects/ai-literacies-applied/"
+  ],
+  "p": [
+   "Cultural",
+   "Cognitive",
+   "Constructive",
+   "Communicative",
+   "Confident",
+   "Creative",
+   "Critical",
+   "Civic"
+  ],
+  "k": "8 dimensions",
+  "c": [
+   "Evaluate",
+   "Society",
+   "Create"
+  ],
+  "t": "Includes a large set of examples. A remix of Doug Belshaw's Essential Elements of Digital Literacies. CC BY-NC-SA."
+ },
+ {
+  "n": "Stanford AI Literacy Framework",
+  "o": "Stanford Teaching Commons",
+  "y": "undated",
+  "a": "Higher education",
+  "u": "https://teachingcommons.stanford.edu/teaching-guides/artificial-intelligence-teaching-guide/understanding-ai-literacy",
+  "p": [
+   "Functional literacy",
+   "Ethical literacy",
+   "Rhetorical literacy",
+   "Pedagogical literacy"
+  ],
+  "k": "4 domains",
+  "c": [
+   "Use",
+   "Ethics",
+   "Teach"
+  ],
+  "t": "Written for instructors. Each domain has novice, intermediate and advanced objectives. CC BY-NC-SA."
+ },
+ {
+  "n": "AI Literacy Framework",
+  "o": "Digital Education Council",
+  "y": "2025",
+  "a": "Higher education",
+  "u": "https://www.digitaleducationcouncil.com/post/digital-education-council-ai-literacy-framework",
+  "p": [],
+  "k": "5 dimensions",
+  "c": [],
+  "t": "The full document sits behind a login, so its dimensions are not listed here. Several institutions in this atlas use the Council's student course."
+ },
+ {
+  "n": "A Framework for AI Literacy",
+  "o": "Barnard College (Hibbert, Altman, Shippen, Wright)",
+  "y": "2024",
+  "a": "Higher education",
+  "u": "https://er.educause.edu/articles/2024/6/a-framework-for-ai-literacy",
+  "p": [
+   "Understand AI",
+   "Use and apply AI",
+   "Analyze and evaluate AI",
+   "Create AI"
+  ],
+  "k": "4 levels",
+  "c": [
+   "Understand",
+   "Use",
+   "Evaluate",
+   "Create"
+  ],
+  "t": "A pyramid built on Bloom's taxonomy and adapted from work at the University of Hong Kong and HKUST. CC BY-NC."
+ },
+ {
+  "n": "Critical AI Literacy Framework",
+  "o": "The Open University, UK (Hauck, Moore, Wright)",
+  "y": "2026 (v0.2)",
+  "a": "Higher education",
+  "u": "https://www.open.ac.uk/blogs/learning-design/wp-content/uploads/2026/10/OU-Critical-AI-Literacy-Framework-v0.2-Sept-2026.pdf",
+  "p": [
+   "AI concepts and applications",
+   "Learning and teaching with AI",
+   "AI creativity",
+   "AI ethics",
+   "AI in society",
+   "AI careers"
+  ],
+  "k": "6 areas",
+  "c": [
+   "Understand",
+   "Use",
+   "Teach",
+   "Create",
+   "Ethics",
+   "Society"
+  ],
+  "t": "Each area is read through equality, diversity, inclusion and accessibility."
+ },
+ {
+  "n": "AI Competency Framework for Students",
+  "o": "UNESCO (Miao, Shiohira, Lao)",
+  "y": "2024",
+  "a": "Schools",
+  "u": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+  "p": [
+   "A human-centred mindset",
+   "Ethics of AI",
+   "AI techniques and applications",
+   "AI system design"
+  ],
+  "k": "4 aspects, 3 levels",
+  "c": [
+   "Understand",
+   "Use",
+   "Ethics",
+   "Society",
+   "Create"
+  ],
+  "t": "Twelve competencies at three levels: Understand, Apply, Create. Written for school curricula. Available in 11 languages."
+ },
+ {
+  "n": "Six Territories for Disciplinary AI Literacy",
+  "o": "Nick Potkalitsky",
+  "y": "undated",
+  "a": "Educators",
+  "u": "https://nickpotkalitsky.substack.com/p/six-territories-for-disciplinary",
+  "p": [
+   "Disciplinary ways of knowing",
+   "Knowledge asymmetry and intellectual agency",
+   "Instructional architecture",
+   "Assessment",
+   "Disciplinary authenticity and transfer",
+   "Professional development and infrastructure"
+  ],
+  "k": "6 territories",
+  "c": [
+   "Teach"
+  ],
+  "t": "An essay that starts from the disciplines rather than from the tools."
+ },
+ {
+  "n": "Artificial Intelligence Literacy Framework",
+  "o": "U.S. Department of Labor",
+  "y": "2026",
+  "a": "Workforce",
+  "u": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/TEN/2025/TEN%2007-25/TEN%2007-25%20%28complete%20document%29.pdf",
+  "p": [
+   "Understand AI principles",
+   "Explore AI uses",
+   "Direct AI effectively",
+   "Evaluate AI outputs",
+   "Use AI responsibly"
+  ],
+  "k": "5 content areas",
+  "c": [
+   "Understand",
+   "Use",
+   "Evaluate",
+   "Ethics"
+  ],
+  "t": "Voluntary guidance, with seven principles for delivering training."
+ },
+ {
+  "n": "AI Fluency Framework",
+  "o": "Rick Dakan (Ringling College of Art and Design) and Joseph Feller (University College Cork)",
+  "y": "2025 (v1.1)",
+  "a": "Higher education",
+  "u": "https://aifluencyframework.org/",
+  "u2": [
+   "Practical summary",
+   "https://ringling.libguides.com/ai/framework"
+  ],
+  "p": [
+   "Delegation",
+   "Description",
+   "Discernment",
+   "Diligence"
+  ],
+  "k": "4 competencies",
+  "c": [
+   "Use",
+   "Evaluate",
+   "Ethics"
+  ],
+  "t": "The courses built on it were developed with Anthropic and are free."
+ },
+ {
+  "n": "ETHICAL Principles AI Framework",
+  "o": "California State University, Fullerton",
+  "y": "2025",
+  "a": "Higher education",
+  "u": "https://www.fullerton.edu/it/ai/ethical-principles-ai-framework.html",
+  "p": [
+   "Exploration and evaluation",
+   "Transparency and accountability",
+   "Human-centered approach",
+   "Integrity and academic honesty",
+   "Continuous learning and innovation",
+   "Accessibility and inclusivity",
+   "Legal and ethical compliance"
+  ],
+  "k": "7 principles",
+  "c": [
+   "Evaluate",
+   "Ethics",
+   "Society"
+  ],
+  "t": "Principles for departments, colleges and institutions. CC BY-NC."
+ },
+ {
+  "n": "AI Literacy in Teaching and Learning (ALTL)",
+  "o": "EDUCAUSE Working Group",
+  "y": "2024",
+  "a": "Higher education",
+  "u": "https://www.educause.edu/content/2024/ai-literacy-in-teaching-and-learning/student-altl",
+  "p": [
+   "Technical understanding",
+   "Evaluative skills",
+   "Practical application",
+   "Ethical considerations"
+  ],
+  "k": "4 areas",
+  "c": [
+   "Understand",
+   "Use",
+   "Evaluate",
+   "Ethics"
+  ],
+  "t": "Separate versions for students, faculty and staff, with suggested outcomes.",
+  "x": 1
+ },
+ {
+  "n": "AI Across the Curriculum model",
+  "o": "University of Florida (Southworth et al.)",
+  "y": "2023",
+  "a": "Higher education",
+  "u": "https://doi.org/10.1016/j.caeai.2023.100127",
+  "p": [
+   "Enabling AI",
+   "Know and understand AI",
+   "Use and apply AI",
+   "Evaluate and create AI",
+   "AI ethics"
+  ],
+  "k": "5 categories",
+  "c": [
+   "Understand",
+   "Use",
+   "Evaluate",
+   "Create",
+   "Ethics"
+  ],
+  "t": "A university-wide curriculum model with six student learning outcomes. Published in Computers and Education: Artificial Intelligence. Open access.",
+  "x": 1
+ },
+ {
+  "n": "Critical AI Literacy",
+  "o": "Maha Bali (American University in Cairo)",
+  "y": "2025",
+  "a": "Higher education",
+  "u": "https://teachonline.ca/wp-content/uploads/Contact-North-Approaching-Critical-AI-Literacy-for-Students-and-Faculty-with-Compassion_-Nurturing-Agency-Recognizing-and-Mitigating-Bias.pdf",
+  "p": [
+   "How generative AI works",
+   "Awareness of inequalities and biases",
+   "Ethical issues",
+   "Appropriate use",
+   "Prompt engineering"
+  ],
+  "k": "5 dimensions",
+  "c": [
+   "Understand",
+   "Use",
+   "Ethics",
+   "Society"
+  ],
+  "t": "Presented as slides. Prompt engineering comes last of the five.",
+  "x": 1
+ },
+ {
+  "n": "AI Literacy: Competencies and Design Considerations",
+  "o": "Duri Long and Brian Magerko (Georgia Tech)",
+  "y": "2020",
+  "a": "General",
+  "u": "https://doi.org/10.1145/3313831.3376727",
+  "p": [
+   "What is AI?",
+   "What can AI do?",
+   "How does AI work?",
+   "How should AI be used?",
+   "How do people perceive AI?"
+  ],
+  "k": "17 competencies, 5 themes",
+  "c": [
+   "Understand",
+   "Ethics",
+   "Society"
+  ],
+  "t": "Written before ChatGPT. Later frameworks and reviews cite it widely.",
+  "x": 1
+ },
+ {
+  "n": "Environmental AI Literacy Framework",
+  "o": "Ithaka S+R",
+  "y": "2026 (draft)",
+  "a": "Higher education",
+  "u": "https://sr.ithaka.org/blog/ithaka-srs-environmental-ai-literacy-framework/",
+  "p": [
+   "Impacts across the AI life cycle",
+   "Quantifying and contextualizing impacts",
+   "Sustainability strategies and efforts",
+   "Health and social impacts"
+  ],
+  "k": "4 areas",
+  "c": [
+   "Society"
+  ],
+  "t": "An add-on to general AI literacy frameworks. Funded by the Mellon Foundation. CC BY-NC.",
+  "x": 1
+ },
+ {
+  "n": "AI Competencies for Academic Library Workers",
+  "o": "Association of College and Research Libraries (ACRL)",
+  "y": "2025",
+  "a": "Educators",
+  "u": "https://www.ala.org/acrl/standards/ai",
+  "p": [
+   "Ethical considerations",
+   "Knowledge and understanding",
+   "Analysis and evaluation",
+   "Use and application"
+  ],
+  "k": "19 competencies in 4 categories",
+  "c": [
+   "Understand",
+   "Use",
+   "Evaluate",
+   "Ethics"
+  ],
+  "t": "Adds five mindsets: curiosity, skepticism, judgment, responsibility and collaboration.",
+  "x": 1
+ },
+ {
+  "n": "AILit Framework: Empowering Learners for the Age of AI",
+  "o": "European Commission and OECD",
+  "y": "2026",
+  "a": "Schools",
+  "u": "https://ailiteracyframework.org/",
+  "p": [
+   "Engage with AI",
+   "Create with AI",
+   "Manage AI",
+   "Shape AI"
+  ],
+  "k": "4 domains",
+  "c": [
+   "Use",
+   "Create"
+  ],
+  "t": "For primary and secondary schools. The final version followed an international review of a 2025 draft. CC BY.",
+  "x": 1
+ }
+]
