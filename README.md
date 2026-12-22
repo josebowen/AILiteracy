@@ -1,4 +1,4 @@
-# AI Literacy Atlas
+# Higher Ed AI Literacy Atlas
 
 An interactive map and database of AI literacy requirements, courses, certificates, minors, badges and plans at colleges and universities worldwide.
 
@@ -12,10 +12,11 @@ Live site: https://josebowen.github.io/AILiteracy/
 - Compare who is covered, how programs are delivered and which topics they mention.
 - Enter what your campus could do and get the closest matching programs.
 - Search, filter, compare up to four programs side by side, and download the list.
+- Compare 17 AI literacy frameworks by the areas they name.
 
 ## Data
 
-`data/programs.csv` and `data/programs.json`. Rows are entries, not institutions. Every row links to its source and says whether that source is official, news or third party.
+`data/programs.csv`, `data/programs.json` and `data/frameworks.json`. Rows are entries, not institutions. Every row links to its source and says whether that source is official, news or third party.
 
 The survey began in June 2026 and was updated in August and December 2026. It is not a census. The United States was searched in more depth than other countries, so counts by country are not rates.
 
