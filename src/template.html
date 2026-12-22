@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Literacy Atlas</title>
+<meta name="description" content="An interactive atlas of AI literacy requirements, courses, certificates and badges at colleges and universities worldwide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8213f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#browse">Skip to the program list</a>
+<header class="band top">
+  <div class="wrap">
+    <nav aria-label="Sections"><b>AI Literacy Atlas</b><a href="#map">Map</a><a href="#guess">Guess</a><a href="#time">Timeline</a><a href="#who">Who and how</a><a href="#topics">Topics</a><a href="#match">Find a model</a><a href="#browse">Browse</a><button id="aboutBtn" type="button">About</button></nav>
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+  </div>
+</header>
+
+<section class="band mapband" id="map" aria-labelledby="mapH">
+  <div class="wrap">
+    <h2 id="mapH" class="vh">World map</h2>
+    <div class="maptools">
+      <div class="keys" id="keys" role="group" aria-label="Show or hide groups on every chart"></div>
+      <div class="zooms" id="zooms" role="group" aria-label="Zoom the map to a region"></div>
+    </div>
+    <div class="mapbox"><svg id="mapsvg" role="img" aria-label="Map of AI literacy programs. The same entries are in the list below."></svg>
+      <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div></div>
+    <p class="cap">Each mark is one entry. Marks at the same place are fanned out, and positions are approximate. National and provincial policies sit on the capital. Pick a mark to read the entry.</p>
+  </div>
+</section>
+
+<section class="band" id="guess" aria-labelledby="gH">
+  <div class="wrap two">
+    <div><h2 id="gH">Guess before you look</h2><p>Set each slider, then lock in. Your guess stays on the screen beside the count from the data.</p></div>
+    <div id="guesses"></div>
+  </div>
+</section>
+
+<div class="filterbar" id="filterbar"><div class="wrap">
+  <label>Region<select id="fRegion"></select></label>
+  <label>Type<select id="fCat"></select></label>
+  <label>Topic<select id="fTopic"></select></label>
+  <label class="grow">Search<input id="fText" type="search" placeholder="Institution, program or word" autocomplete="off"></label>
+  <label class="chk"><input id="fNew" type="checkbox"> Added Dec 2026</label>
+  <span id="count" role="status" aria-live="polite"></span><button type="button" id="reset">Reset</button>
+</div></div>
+
+<section class="band" id="time" aria-labelledby="tH">
+  <div class="wrap">
+    <h2 id="tH">When requirements started</h2>
+    <p class="sub" id="tSub"></p>
+    <div class="scroll"><svg id="timesvg" role="img" aria-label="Required and planned programs by start year, United States above the line and other countries below it"></svg></div>
+    <p class="cap" id="tCap"></p>
+  </div>
+</section>
+
+<section class="band pale" id="who" aria-labelledby="wH">
+  <div class="wrap split">
+    <div><h2 id="wH">Who has to take it</h2><p class="sub">Entries by region and by who is covered. Pick a cell to filter the page.</p><div class="scroll"><table id="matrix" class="matrix"></table></div></div>
+    <div><h2>How it is delivered</h2><p class="sub">Entries by delivery. Required includes all scopes. Pick a row to filter the page.</p><div id="vehicles"></div></div>
+  </div>
+</section>
+
+<section class="band" id="topics" aria-labelledby="topH">
+  <div class="wrap">
+    <h2 id="topH">What they teach</h2>
+    <p class="sub" id="topSub"></p>
+    <div id="topicchart"></div>
+    <p class="cap">Topics are coded by keyword from short curriculum descriptions. A topic that is not listed may still be taught. Pick a topic to filter the page.</p>
+  </div>
+</section>
+
+<section class="band deep" id="match" aria-labelledby="mH">
+  <div class="wrap">
+    <h2 id="mH">Find a model for your campus</h2>
+    <p class="sub">Say what you could do. The list ranks entries by how many of your choices they match.</p>
+    <div class="matchgrid"><form id="matchform"></form><ol id="matchout" aria-live="polite"></ol></div>
+  </div>
+</section>
+
+<section class="band" id="browse" aria-labelledby="bH">
+  <div class="wrap">
+    <div class="rowhead"><h2 id="bH">Browse the entries</h2><div><label class="sortl">Sort<select id="sort"><option value="scope">Who is covered</option><option value="inst">Institution</option><option value="country">Country</option><option value="year">Start year, newest first</option></select></label><button type="button" id="dl">Download this list (CSV)</button></div></div>
+    <ul id="list"></ul>
+    <button type="button" id="more">Show more</button>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap"><p>Compiled by José Antonio Bowen, with Claude. Data updated 22 December 2026. <a href="data/programs.csv" download>Full data (CSV)</a> · <a href="data/programs.json" download>JSON</a> · <button type="button" id="aboutBtn2">Sources and method</button></p><p>No tracking. No cookies.</p></div></footer>
+
+<div class="tray" id="tray" hidden><span id="trayText"></span><button type="button" id="cmpBtn">Compare</button><button type="button" id="cmpClear">Clear</button></div>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="card" aria-labelledby="cardH"></dialog>
+<dialog id="cmp" aria-labelledby="cmpH"></dialog>
+<dialog id="about" aria-labelledby="abH"></dialog>
+<script>/*JS*/</script>
+</body>
+</html>
