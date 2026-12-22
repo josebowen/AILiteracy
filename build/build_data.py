@@ -52,7 +52,7 @@ def add(k,inst,prog,date,country,fmt,length,rq,badge,cert,cur,url,note,cat,scope
     for n,rx in TOP:
         if re.search(rx,cur+' '+prog,re.I) and not (n in NEG and re.search(NEG[n],cur,re.I)): t.append(n)
     described=len(cur)>45 and not re.match(r'Not (stated|itemized|described)',cur)
-    note=clean(note) if (added=='Dec 2026' or re.search(r'Status changed|Checked Dec 2026|Moved from the student|Access-gated|earlier versions|Private Franciscan|compulsory vehicle|The Standard \(8|redirects to|Launched fall 2026\. Free|One section of 25',note or '')) else ''
+    note=clean(note) if (added=='Dec 2026' or scope=='Policy driver' or re.search(r'Status changed|Checked Dec 2026|Moved from the student|Access-gated|earlier versions|Private Franciscan|compulsory vehicle|The Standard \(8|redirects to|Launched fall 2026\. Free|One section of 25',note or '')) else ''
     note=re.sub(r'\s*Added Dec 2026\.','',note); note=re.sub(r"\s*Category left as 'Required' for now\.",'',note)
     note=re.sub(r"^Almost certainly.*?Checked Dec 2026: t",'T',note)
     out.append(dict(id=k,inst=clean(inst),prog=clean(prog),date=clean(date),country=country_c,region=REG[country_c],global_=glob,format=clean(fmt),length=clean(length),who=req(rq),badge=clean(badge),cert=clean(cert),cur=cur,url=url.strip(),note=note,cat=CAT.get(cat,'Minor or major'),scope=scope,group=group,src=src,isnew=added=='Dec 2026',
